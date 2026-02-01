@@ -21,7 +21,7 @@ public class BookingService {
     @Transactional
     public Long reserve(Long userId, Long seatId) {
         User user = userRepo.findById(userId).orElseThrow(() -> new IllegalArgumentException("User not found"));
-        Seat seat = seatRepo.findById(seatId).orElseThrow(() -> new IllegalArgumentException("Seat not found"));
+        Seat seat = seatRepo.findByIdWithLock(seatId).orElseThrow(() -> new IllegalArgumentException("Seat not found"));
 
         Booking createBooking = Booking.createBooking(user, seat);
         bookingRepo.save(createBooking);

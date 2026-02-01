@@ -24,6 +24,13 @@ public class Seat {
         if(this.status == SeatStatus.BOOKED){
             throw new IllegalStateException("Seat is reserved");
         }
+
+        try{
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         this.status = SeatStatus.BOOKED;
     }
 
